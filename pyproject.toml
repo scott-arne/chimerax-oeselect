@@ -1,0 +1,59 @@
+# Packaging configuration for the ChimeraX-Pysel bundle.
+# Built with ChimeraX's bundle builder PEP 517 backend, not plain setuptools.
+[build-system]
+requires = ["ChimeraX-BundleBuilder"]
+build-backend = "chimerax.bundle_builder.cx_pep517"
+
+[project]
+name = "ChimeraX-Pysel"
+license = "MIT"
+authors = [{ name = "Scott Arne Johnson", email = "scott.johnson@bms.com" }]
+description = "PyMOL-style atom selections for ChimeraX, powered by oeselect."
+dependencies = ["oeselect", "openeye-toolkits"]
+dynamic = ["version", "classifiers", "requires-python"]
+
+[project.readme]
+content-type = "text/markdown"
+file = "README.md"
+
+[tool.chimerax]
+category = "Structure Analysis"
+package = "chimerax.pysel"
+min-session-version = 1
+max-session-version = 1
+custom-init = false
+
+[tool.chimerax.command.pyselect]
+category = "Structure Analysis"
+description = "Select atoms using a PyMOL-style oeselect selection string."
+
+[tool.chimerax.command.pysel]
+category = "Structure Analysis"
+description = "Alias of pyselect: select atoms using a PyMOL-style selection string."
+
+# ---------------------------------------------------------------------------
+# Tooling (python-scott conventions)
+# ---------------------------------------------------------------------------
+[tool.ruff]
+line-length = 120
+target-version = "py311"
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "UP", "B", "SIM"]
+ignore = ["E501", "B008"]
+
+[tool.ruff.lint.isort]
+known-first-party = ["chimerax.pysel"]
+
+[tool.mypy]
+python_version = "3.11"
+warn_return_any = true
+warn_unused_ignores = true
+ignore_missing_imports = true
+exclude = ["tests/", "build/", "dist/"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+markers = [
+    "openeye: tests that require openeye-toolkits and a valid license",
+]
