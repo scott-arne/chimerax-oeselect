@@ -79,8 +79,13 @@ def _set_selection(session, atoms: list[Any]) -> None:
     Atoms(atoms).selected = True
 
 
-def _build_desc():
-    """Build the CmdDesc for pyselect (deferred so imports stay lazy)."""
+def build_desc():
+    """Build a fresh CmdDesc for the command.
+
+    ChimeraX forbids reusing a single ``CmdDesc`` instance across more than one
+    ``register`` call, so a new instance is built for each command name
+    (``pyselect`` and its alias ``pysel``).
+    """
     from chimerax.atomic import AtomicStructuresArg
     from chimerax.core.commands import CmdDesc, RestOfLine
 
@@ -89,6 +94,3 @@ def _build_desc():
         keyword=[("structures", AtomicStructuresArg)],
         synopsis="Select atoms using a PyMOL-style oeselect selection string.",
     )
-
-
-pyselect_desc = _build_desc()

@@ -20,7 +20,7 @@ class _PyselBundleAPI(BundleAPI):
 
         from . import cmd
 
-        register(ci.name, cmd.pyselect_desc, cmd.pyselect, logger=logger)
+        register(ci.name, cmd.build_desc(), cmd.pyselect, logger=logger)
 
 
 bundle_api = _PyselBundleAPI()
