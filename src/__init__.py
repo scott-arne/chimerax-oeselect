@@ -20,7 +20,10 @@ class _PyselBundleAPI(BundleAPI):
 
         from . import cmd
 
-        register(ci.name, cmd.build_desc(), cmd.pyselect, logger=logger)
+        if ci.name.endswith(" license"):
+            register(ci.name, cmd.build_license_desc(), cmd.pysel_license, logger=logger)
+        else:
+            register(ci.name, cmd.build_desc(), cmd.pyselect, logger=logger)
 
 
 bundle_api = _PyselBundleAPI()

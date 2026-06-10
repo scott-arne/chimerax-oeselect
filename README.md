@@ -19,8 +19,10 @@ pysel backbone and not chain B
   [`oeselect`](https://pypi.org/project/oeselect/) (public PyPI) and
   `openeye-toolkits` (served from OpenEye's package index, not public PyPI).
   See [Installation](#installation).
-- A valid OpenEye license. Set `OE_LICENSE` to your license file before
-  launching ChimeraX, e.g. `export OE_LICENSE=/path/to/oe_license.txt`.
+- A valid OpenEye license. Either set the `OE_LICENSE` environment variable, or
+  configure it once inside ChimeraX with `pysel license /path/to/oe_license.txt`
+  (persisted across sessions, and used even when ChimeraX is launched from the
+  Finder). An `OE_LICENSE` already set in the environment takes precedence.
 
 ## Installation
 
@@ -71,6 +73,19 @@ etc.). Note element selection uses `elem`, not `element`.
 By default the command searches all open atomic structures. To restrict it to
 particular models, begin the selection with a ChimeraX model spec, e.g.
 `pysel #1 chain A` or `pysel #1,2 protein`.
+
+### OpenEye license
+
+The OpenEye Toolkits require a license. Point pysel at your license file once:
+
+```
+pysel license /path/to/oe_license.txt
+```
+
+The path is saved and applied automatically on later commands (this is set
+before the toolkits are imported, so it works for Finder-launched ChimeraX).
+Run `pysel license` with no argument to see the current value. If `OE_LICENSE`
+is already set in the environment, it takes precedence over the saved setting.
 
 ## Development
 

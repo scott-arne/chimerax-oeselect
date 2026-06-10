@@ -31,6 +31,14 @@ description = "Select atoms using a PyMOL-style oeselect selection string."
 category = "Structure Analysis"
 description = "Alias of pyselect: select atoms using a PyMOL-style selection string."
 
+[tool.chimerax.command."pyselect license"]
+category = "Structure Analysis"
+description = "Show or set the OpenEye license file used by pyselect."
+
+[tool.chimerax.command."pysel license"]
+category = "Structure Analysis"
+description = "Show or set the OpenEye license file used by pysel."
+
 # ---------------------------------------------------------------------------
 # Tooling (python-scott conventions)
 # ---------------------------------------------------------------------------
