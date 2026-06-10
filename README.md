@@ -65,8 +65,9 @@ Selection syntax is PyMOL-style as implemented by `oeselect` (`elem C`,
 `chain A`, `backbone`, `protein`, `ligand around 5`, boolean `and`/`or`/`not`,
 etc.). Note element selection uses `elem`, not `element`.
 
-By default the command operates on all open atomic structures. Restrict it to
-particular models with the `structures` keyword, e.g. `pysel chain A structures #1`.
+By default the command searches all open atomic structures. To restrict it to
+particular models, begin the selection with a ChimeraX model spec, e.g.
+`pysel #1 chain A` or `pysel #1,2 protein`.
 
 ## Development
 
