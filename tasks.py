@@ -6,11 +6,18 @@ from invoke.tasks import task
 ROOT = Path(__file__).parent.absolute()
 CHIMERAX = "/Users/johnss51/Applications/ChimeraX-1.11.1.app/Contents/MacOS/ChimeraX"
 
+# openeye-toolkits is not on public PyPI; it is served from OpenEye's index.
+# Exposing it via PIP_EXTRA_INDEX_URL lets `devel install` resolve the bundle's
+# dependencies (oeselect from PyPI, openeye-toolkits from here) automatically.
+OPENEYE_INDEX = "https://pypi.anaconda.org/OpenEye/simple"
 
-def _cx(c, cx_command):
+
+def _cx(c, cx_command, extra_env=None):
     """Run a ChimeraX command headlessly with a writable HOME for the cache lock."""
     env = os.environ.copy()
     env.setdefault("HOME", "/tmp/_pysel_cxhome")
+    if extra_env:
+        env.update(extra_env)
     Path(env["HOME"]).mkdir(parents=True, exist_ok=True)
     c.run(f'{CHIMERAX} --nogui --silent --cmd "{cx_command} ; exit"', env=env, pty=False)
 
@@ -23,8 +30,12 @@ def test(c):
 
 @task
 def install(c):
-    """Build and install the bundle into ChimeraX (also installs dependencies)."""
-    _cx(c, f"devel install {ROOT}")
+    """Build and install the bundle into ChimeraX (also installs dependencies).
+
+    Exposes the OpenEye package index so pip can resolve ``openeye-toolkits``
+    (and ``oeselect``) during the install.
+    """
+    _cx(c, f"devel install {ROOT}", extra_env={"PIP_EXTRA_INDEX_URL": OPENEYE_INDEX})
 
 
 @task

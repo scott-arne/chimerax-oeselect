@@ -15,41 +15,44 @@ pysel backbone and not chain B
 ## Requirements
 
 - ChimeraX 1.11+ (bundled Python 3.11).
-- The OpenEye Toolkits (`openeye-toolkits`) and `oeselect`, installed into
-  ChimeraX's Python. These are **not** on public PyPI: `openeye-toolkits` is
-  distributed through OpenEye's own package index, and `oeselect` is built
-  against it. See [Installation](#installation).
+- The bundle's dependencies, installed into ChimeraX's Python:
+  [`oeselect`](https://pypi.org/project/oeselect/) (public PyPI) and
+  `openeye-toolkits` (served from OpenEye's package index, not public PyPI).
+  See [Installation](#installation).
 - A valid OpenEye license. Set `OE_LICENSE` to your license file before
   launching ChimeraX, e.g. `export OE_LICENSE=/path/to/oe_license.txt`.
 
 ## Installation
 
-Because the OpenEye dependencies are not on public PyPI, install them into
-ChimeraX's Python first, then install the bundle.
+Install the bundle from a checkout with the provided `invoke` task, which also
+registers the commands and installs the dependencies:
 
-1. Make the OpenEye packages available to ChimeraX's pip. Either configure pip
-   with access to an OpenEye package index, e.g.
+```bash
+invoke install
+```
 
-   ```bash
-   ChimeraX -m pip install --extra-index-url <OPENEYE_INDEX_URL> oeselect openeye-toolkits
-   ```
+`invoke install` sets `PIP_EXTRA_INDEX_URL` to OpenEye's package index
+(`https://pypi.anaconda.org/OpenEye/simple`) so ChimeraX's pip can resolve
+`openeye-toolkits` (from that index) and `oeselect` (from PyPI) automatically.
 
-   or install them from local wheels you already have:
+To install without the task, expose the OpenEye index to ChimeraX's pip
+yourself, then run `devel install`:
 
-   ```bash
-   ChimeraX -m pip install /path/to/openeye_toolkits-*.whl /path/to/oeselect-*.whl
-   ```
+```bash
+export PIP_EXTRA_INDEX_URL=https://pypi.anaconda.org/OpenEye/simple
+ChimeraX --nogui --cmd "devel install /path/to/pysel ; exit"
+```
 
-2. Install the bundle from a checkout (this also registers the commands):
+If you already have the OpenEye wheels locally (e.g. behind a restricted
+network), install them into ChimeraX's Python first instead:
 
-   ```bash
-   invoke install
-   # equivalent to:
-   # ChimeraX --nogui --cmd "devel install /path/to/pysel ; exit"
-   ```
+```bash
+ChimeraX -m pip install /path/to/openeye_toolkits-*.whl /path/to/oeselect-*.whl
+```
 
-If the OpenEye packages are not installed, the `pyselect` command reports a
-clear error telling you what to install rather than failing with a traceback.
+If the OpenEye packages are unavailable at runtime, the `pyselect` command
+reports a clear error telling you what to install rather than failing with a
+traceback.
 
 ## Usage
 
