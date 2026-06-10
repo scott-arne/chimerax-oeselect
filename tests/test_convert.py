@@ -12,9 +12,7 @@ class FakeAtom:
         self._number = number
         self._res_name = res_name
         self.coord = coord
-        self.residue = type(
-            "FakeResidue", (), {"chain_id": chain_id, "number": number, "name": res_name}
-        )()
+        self.residue = type("FakeResidue", (), {"chain_id": chain_id, "number": number, "name": res_name})()
 
 
 def _dipeptide_fake_atoms():
