@@ -9,8 +9,11 @@ name = "ChimeraX-Pysel"
 license = "MIT"
 authors = [{ name = "Scott Arne Johnson", email = "scott.johnson@bms.com" }]
 description = "PyMOL-style atom selections for ChimeraX, powered by oeselect."
-dependencies = ["oeselect", "openeye-toolkits"]
+dependencies = []
 dynamic = ["version", "classifiers", "requires-python"]
+
+[project.optional-dependencies]
+openeye = ["oeselect", "openeye-toolkits"]
 
 [project.readme]
 content-type = "text/markdown"
