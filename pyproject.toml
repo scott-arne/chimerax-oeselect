@@ -9,7 +9,7 @@ name = "ChimeraX-Pysel"
 license = "MIT"
 authors = [{ name = "Scott Arne Johnson", email = "scott.johnson@bms.com" }]
 description = "PyMOL-style atom selections for ChimeraX, powered by oeselect."
-dependencies = ["oeselect", "openeye-toolkits"]
+dependencies = ["oeselect", "ChimeraX-OEChimera"]
 dynamic = ["version", "classifiers", "requires-python"]
 
 [project.readme]
@@ -31,13 +31,6 @@ description = "Select atoms using a PyMOL-style oeselect selection string."
 category = "Structure Analysis"
 description = "Alias of pyselect: select atoms using a PyMOL-style selection string."
 
-[tool.chimerax.command."pyselect license"]
-category = "Structure Analysis"
-description = "Show or set the OpenEye license file used by pyselect."
-
-[tool.chimerax.command."pysel license"]
-category = "Structure Analysis"
-description = "Show or set the OpenEye license file used by pysel."
 
 # ---------------------------------------------------------------------------
 # Tooling (python-scott conventions)

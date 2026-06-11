@@ -9,28 +9,6 @@ from __future__ import annotations
 from typing import Any
 
 
-def _resolve_oe_license(session) -> None:
-    """Ensure ``OE_LICENSE`` is set before the OpenEye toolkits are imported.
-
-    An ``OE_LICENSE`` already present in the environment takes precedence; the
-    saved bundle setting is used as a fallback. This lets the toolkits be
-    licensed even when ChimeraX is launched from the Finder, which does not
-    inherit a shell-exported ``OE_LICENSE``.
-
-    :param session: The ChimeraX session.
-    """
-    import os
-
-    if os.environ.get("OE_LICENSE"):
-        return
-
-    from .settings import get_settings
-
-    saved = (get_settings(session).oe_license_path or "").strip()
-    if saved:
-        os.environ["OE_LICENSE"] = os.path.expanduser(saved)
-
-
 def _split_models_and_selection(session, selection: str):
     """Split an optional leading ``#`` model spec from the selection text.
 
@@ -88,7 +66,9 @@ def pyselect(session, selection: str) -> None:
     except ImportError as exc:  # pragma: no cover - exercised only inside ChimeraX
         raise UserError(f"pyselect: could not load selection modules: {exc}") from exc
 
-    _resolve_oe_license(session)
+    from chimerax.oechimera.license import resolve_oe_license
+
+    resolve_oe_license(session)
 
     try:
         import oeselect  # noqa: F401
@@ -96,9 +76,9 @@ def pyselect(session, selection: str) -> None:
     except ImportError as exc:
         raise UserError(
             "pyselect requires the OpenEye toolkits and oeselect. Install them into "
-            "ChimeraX's Python (they are declared as bundle dependencies). Set the "
-            "OpenEye license with 'pysel license <path>' or the OE_LICENSE "
-            "environment variable."
+            "ChimeraX's Python (they are declared as bundle dependencies; run "
+            "'openeye update' to install openeye-toolkits). Set the OpenEye license "
+            "with 'openeye license <path>' or the OE_LICENSE environment variable."
         ) from exc
 
     matched_atoms: list[Any] = []
@@ -133,47 +113,6 @@ def _set_selection(session, atoms: list[Any]) -> None:
     Atoms(atoms).selected = True
 
 
-def pysel_license(session, path: str | None = None) -> None:
-    """Show or set the OpenEye license file used by pysel.
-
-    With no argument, reports the effective license path and where it comes
-    from. With a path, validates the file exists and saves it persistently so
-    future commands set ``OE_LICENSE`` automatically.
-
-    :param session: The ChimeraX session.
-    :param path: Optional path to an OpenEye license file.
-    :raises UserError: If a path is given but does not point to an existing file.
-    """
-    import os
-
-    from chimerax.core.errors import UserError
-
-    from .settings import get_settings
-
-    settings = get_settings(session)
-
-    if path is None:
-        env = os.environ.get("OE_LICENSE")
-        saved = (settings.oe_license_path or "").strip()
-        if env:
-            session.logger.info(f"pysel: OE_LICENSE is set from the environment: {env}")
-        elif saved:
-            session.logger.info(f"pysel: OpenEye license (saved setting): {saved}")
-        else:
-            session.logger.info(
-                "pysel: no OpenEye license configured. "
-                "Set one with 'pysel license <path>'."
-            )
-        return
-
-    expanded = os.path.expanduser(path)
-    if not os.path.isfile(expanded):
-        raise UserError(f"pysel license: no such file: {path!r}")
-
-    settings.oe_license_path = expanded
-    session.logger.info(f"pysel: saved OpenEye license path: {expanded}")
-
-
 def build_desc():
     """Build a fresh CmdDesc for the command.
 
@@ -189,12 +128,3 @@ def build_desc():
     )
 
 
-def build_license_desc():
-    """Build a fresh CmdDesc for the ``pysel license`` subcommand."""
-    from chimerax.core.commands import CmdDesc
-    from chimerax.core.commands.cli import FileNameArg
-
-    return CmdDesc(
-        optional=[("path", FileNameArg)],
-        synopsis="Show or set the OpenEye license file used by pysel.",
-    )

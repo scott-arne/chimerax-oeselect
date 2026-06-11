@@ -20,9 +20,10 @@ pysel backbone and not chain B
   `openeye-toolkits` (served from OpenEye's package index, not public PyPI).
   See [Installation](#installation).
 - A valid OpenEye license. Either set the `OE_LICENSE` environment variable, or
-  configure it once inside ChimeraX with `pysel license /path/to/oe_license.txt`
-  (persisted across sessions, and used even when ChimeraX is launched from the
-  Finder). An `OE_LICENSE` already set in the environment takes precedence.
+  configure it once inside ChimeraX with `openeye license /path/to/oe_license.txt`
+  (provided by the [`ChimeraX-OEChimera`](../oechimera) dependency; persisted
+  across sessions, and used even when ChimeraX is launched from the Finder). An
+  `OE_LICENSE` already set in the environment takes precedence.
 
 ## Installation
 
@@ -76,16 +77,18 @@ particular models, begin the selection with a ChimeraX model spec, e.g.
 
 ### OpenEye license
 
-The OpenEye Toolkits require a license. Point pysel at your license file once:
+The OpenEye Toolkits require a license, managed by the
+[`ChimeraX-OEChimera`](../oechimera) dependency. Point it at your license file
+once:
 
 ```
-pysel license /path/to/oe_license.txt
+openeye license /path/to/oe_license.txt
 ```
 
-The path is saved and applied automatically on later commands (this is set
-before the toolkits are imported, so it works for Finder-launched ChimeraX).
-Run `pysel license` with no argument to see the current value. If `OE_LICENSE`
-is already set in the environment, it takes precedence over the saved setting.
+The path is saved and applied automatically on later commands (it is set before
+the toolkits are imported, so it works for Finder-launched ChimeraX). Run
+`openeye license` with no argument to see the current value. If `OE_LICENSE` is
+already set in the environment, it takes precedence over the saved setting.
 
 ## Development
 
