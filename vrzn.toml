@@ -1,0 +1,14 @@
+# vrzn configuration: keep all version numbers for this bundle in sync.
+# https://pypi.org/project/vrzn/
+#
+# The ChimeraX bundle builder reads the literal [project] version from
+# pyproject.toml, and the bundle's runtime __version__ lives in src/__init__.py.
+# Both must agree; vrzn manages them together.
+
+[[locations]]
+file = "pyproject.toml"
+type = "pyproject-version"
+
+[[locations]]
+file = "src/__init__.py"
+type = "python-dunder"
