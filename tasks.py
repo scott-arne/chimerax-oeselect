@@ -35,16 +35,19 @@ def install(c):
     Exposes the OpenEye package index so pip can resolve ``openeye-toolkits``
     (and ``oeselect``) during the install.
     """
-    _cx(c, f"devel install {ROOT}", extra_env={"PIP_EXTRA_INDEX_URL": OPENEYE_INDEX})
+    # ChimeraX's bundle builder builds from the current working directory, not
+    # the path passed to ``devel install`` (which it uses only to read
+    # pyproject.toml). ``cd`` first so the build always runs against this repo.
+    _cx(c, f"cd {ROOT} ; devel install .", extra_env={"PIP_EXTRA_INDEX_URL": OPENEYE_INDEX})
 
 
 @task
 def build(c):
     """Build the bundle wheel via ChimeraX's bundle builder."""
-    _cx(c, f"devel build {ROOT}")
+    _cx(c, f"cd {ROOT} ; devel build .")
 
 
 @task
 def clean(c):
     """Remove ChimeraX bundle build artifacts."""
-    _cx(c, f"devel clean {ROOT}")
+    _cx(c, f"cd {ROOT} ; devel clean .")
