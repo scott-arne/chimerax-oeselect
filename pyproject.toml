@@ -6,11 +6,12 @@ build-backend = "chimerax.bundle_builder.cx_pep517"
 
 [project]
 name = "ChimeraX-Pysel"
+version = "0.0.2"
 license = "MIT"
 authors = [{ name = "Scott Arne Johnson", email = "scott.johnson@bms.com" }]
 description = "PyMOL-style atom selections for ChimeraX, powered by oeselect."
 dependencies = ["oeselect", "ChimeraX-OEChimera"]
-dynamic = ["version", "classifiers", "requires-python"]
+dynamic = ["classifiers", "requires-python"]
 
 [project.readme]
 content-type = "text/markdown"
