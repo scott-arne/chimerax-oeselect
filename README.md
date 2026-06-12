@@ -31,7 +31,7 @@ own selection syntax.
   of the toolkit wheels). The installation step handles this for you.
 
 The OpenEye Toolkits and the companion bundle that manages them
-([ChimeraX-OEChimera](../chimerax-oechimera)) are installed automatically as
+([ChimeraX-OEChimera](https://github.com/scott-arne/chimerax-oechimera)) are installed automatically as
 dependencies; you do not need to install them by hand.
 
 ## Installation
@@ -188,7 +188,7 @@ found.
 | `openeye update [version]` | Install or upgrade the OpenEye Toolkits. |
 
 The `openeye` commands are provided by the companion
-[ChimeraX-OEChimera](../chimerax-oechimera) bundle, which is installed
+[ChimeraX-OEChimera](https://github.com/scott-arne/chimerax-oechimera) bundle, which is installed
 automatically alongside ChimeraX-OESelect.
 
 ## Troubleshooting
