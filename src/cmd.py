@@ -100,7 +100,11 @@ def pyselect(session, selection: str) -> None:
 
 
 def _set_selection(session, atoms: list[Any]) -> None:
-    """Replace the current selection with the given ChimeraX atoms.
+    """Replace the current selection with the given ChimeraX atoms and their bonds.
+
+    Bonds and pseudobonds whose endpoints are both among ``atoms`` are selected
+    as well, matching ChimeraX's native ``select`` command (which selects an
+    atom set's ``intra_bonds`` and ``intra_pseudobonds``).
 
     :param session: The ChimeraX session.
     :param atoms: ChimeraX Atom objects to select.
@@ -110,7 +114,10 @@ def _set_selection(session, atoms: list[Any]) -> None:
         return
     from chimerax.atomic import Atoms
 
-    Atoms(atoms).selected = True
+    atom_collection = Atoms(atoms)
+    atom_collection.selected = True
+    atom_collection.intra_bonds.selected = True
+    atom_collection.intra_pseudobonds.selected = True
 
 
 def build_desc():
