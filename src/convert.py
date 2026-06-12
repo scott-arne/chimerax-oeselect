@@ -63,7 +63,7 @@ def structure_to_oemol(structure: Any) -> tuple["oechem.OEGraphMol", list[Any]]:
 
     ordered_atoms = list(structure.atoms)
 
-    fd, path = tempfile.mkstemp(suffix=".pdb", prefix="pysel_")
+    fd, path = tempfile.mkstemp(suffix=".pdb", prefix="oeselect_")
     os.close(fd)
     try:
         # ChimeraX's PDB writer; importing lazily keeps this module importable

@@ -15,7 +15,7 @@ OPENEYE_INDEX = "https://pypi.anaconda.org/OpenEye/simple"
 def _cx(c, cx_command, extra_env=None):
     """Run a ChimeraX command headlessly with a writable HOME for the cache lock."""
     env = os.environ.copy()
-    env.setdefault("HOME", "/tmp/_pysel_cxhome")
+    env.setdefault("HOME", "/tmp/_oeselect_cxhome")
     if extra_env:
         env.update(extra_env)
     Path(env["HOME"]).mkdir(parents=True, exist_ok=True)

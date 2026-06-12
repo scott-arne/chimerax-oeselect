@@ -1,16 +1,16 @@
-__version__ = "0.0.2"
+__version__ = "0.1.0"
 
 from chimerax.core.toolshed import BundleAPI
 
 
-class _PyselBundleAPI(BundleAPI):
-    """ChimeraX bundle entry point for the pysel selection command."""
+class _OESelectBundleAPI(BundleAPI):
+    """ChimeraX bundle entry point for the oeselect selection command."""
 
     api_version = 1
 
     @staticmethod
     def register_command(bi, ci, logger):
-        """Register the pyselect/pysel command when first invoked.
+        """Register the oeselect/oesel command when first invoked.
 
         :param bi: BundleInfo for this bundle.
         :param ci: CommandInfo for the command being registered.
@@ -20,7 +20,7 @@ class _PyselBundleAPI(BundleAPI):
 
         from . import cmd
 
-        register(ci.name, cmd.build_desc(), cmd.pyselect, logger=logger)
+        register(ci.name, cmd.build_desc(), cmd.oeselect_cmd, logger=logger)
 
 
-bundle_api = _PyselBundleAPI()
+bundle_api = _OESelectBundleAPI()

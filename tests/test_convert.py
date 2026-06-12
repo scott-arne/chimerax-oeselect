@@ -31,7 +31,7 @@ def _dipeptide_fake_atoms():
 
 def test_map_indices_to_atoms_selects_correct_atoms():
     """Index list maps positionally to the ordered ChimeraX atom list."""
-    from chimerax_pysel_src import convert
+    from chimerax_oeselect_src import convert
 
     atoms = _dipeptide_fake_atoms()
     selected = convert.map_indices_to_atoms([0, 1, 2, 3, 4], atoms)
@@ -41,7 +41,7 @@ def test_map_indices_to_atoms_selects_correct_atoms():
 
 def test_map_indices_to_atoms_ignores_out_of_range():
     """Indices beyond the atom list are skipped (count-mismatch safety)."""
-    from chimerax_pysel_src import convert
+    from chimerax_oeselect_src import convert
 
     atoms = _dipeptide_fake_atoms()
     selected = convert.map_indices_to_atoms([7, 8, 99], atoms)
@@ -66,7 +66,7 @@ def test_identity_key_matches_oemol_after_roundtrip(dipeptide_mol):
 
 def test_oemol_identity_key_function(dipeptide_mol):
     """convert.oeatom_identity_key returns a stable (name, chain, resi, icode, resn) tuple."""
-    from chimerax_pysel_src import convert
+    from chimerax_oeselect_src import convert
 
     first = next(iter(dipeptide_mol.GetAtoms()))
     key = convert.oeatom_identity_key(first)

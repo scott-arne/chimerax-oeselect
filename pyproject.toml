@@ -1,12 +1,12 @@
-# Packaging configuration for the ChimeraX-Pysel bundle.
+# Packaging configuration for the ChimeraX-OESelect bundle.
 # Built with ChimeraX's bundle builder PEP 517 backend, not plain setuptools.
 [build-system]
 requires = ["ChimeraX-BundleBuilder"]
 build-backend = "chimerax.bundle_builder.cx_pep517"
 
 [project]
-name = "ChimeraX-Pysel"
-version = "0.0.2"
+name = "ChimeraX-OESelect"
+version = "0.1.0"
 license = "MIT"
 authors = [{ name = "Scott Arne Johnson", email = "scott.johnson@bms.com" }]
 description = "PyMOL-style atom selections for ChimeraX, powered by oeselect."
@@ -19,18 +19,18 @@ file = "README.md"
 
 [tool.chimerax]
 category = "Structure Analysis"
-package = "chimerax.pysel"
+package = "chimerax.oeselect"
 min-session-version = 1
 max-session-version = 1
 custom-init = false
 
-[tool.chimerax.command.pyselect]
+[tool.chimerax.command.oeselect]
 category = "Structure Analysis"
 description = "Select atoms using a PyMOL-style oeselect selection string."
 
-[tool.chimerax.command.pysel]
+[tool.chimerax.command.oesel]
 category = "Structure Analysis"
-description = "Alias of pyselect: select atoms using a PyMOL-style selection string."
+description = "Alias of oeselect: select atoms using a PyMOL-style selection string."
 
 
 # ---------------------------------------------------------------------------
@@ -45,7 +45,7 @@ select = ["E", "F", "W", "I", "UP", "B", "SIM"]
 ignore = ["E501", "B008"]
 
 [tool.ruff.lint.isort]
-known-first-party = ["chimerax.pysel"]
+known-first-party = ["chimerax.oeselect"]
 
 [tool.mypy]
 python_version = "3.11"

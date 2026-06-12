@@ -1,4 +1,4 @@
-"""The `pyselect` / `pysel` ChimeraX command.
+"""The `oeselect` / `oesel` ChimeraX command.
 
 Evaluates a PyMOL-style selection string with oeselect and replaces the current
 selection with the matching atoms.
@@ -32,18 +32,21 @@ def _split_models_and_selection(session, selection: str):
         try:
             models, _used, _leftover = AtomicStructuresArg.parse(first, session)
         except Exception as exc:
-            raise UserError(f"pyselect: could not parse model spec {first!r}: {exc}") from exc
+            raise UserError(f"oeselect: could not parse model spec {first!r}: {exc}") from exc
         return list(models), rest.strip()
     return list(all_atomic_structures(session)), text
 
 
-def pyselect(session, selection: str) -> None:
+def oeselect_cmd(session, selection: str) -> None:
     """Select atoms matching a PyMOL-style selection string.
 
     The selection string may begin with a ChimeraX model spec (e.g. ``#1``) to
     restrict the search to those models; otherwise all open atomic structures
     are searched. Everything after an optional leading model spec is treated as
     the PyMOL-style selection text.
+
+    Named ``oeselect_cmd`` rather than ``oeselect`` so it does not shadow the
+    top-level ``oeselect`` engine package this module imports.
 
     :param session: The ChimeraX session.
     :param selection: Optional leading model spec followed by a PyMOL-style
@@ -56,15 +59,15 @@ def pyselect(session, selection: str) -> None:
     structures, text = _split_models_and_selection(session, selection)
 
     if not text:
-        raise UserError("pyselect: provide a selection string, e.g. 'pysel protein and chain A'.")
+        raise UserError("oeselect: provide a selection string, e.g. 'oesel protein and chain A'.")
 
     if not structures:
-        raise UserError("pyselect: no atomic structures are open.")
+        raise UserError("oeselect: no atomic structures are open.")
 
     try:
         from . import convert, engine
     except ImportError as exc:  # pragma: no cover - exercised only inside ChimeraX
-        raise UserError(f"pyselect: could not load selection modules: {exc}") from exc
+        raise UserError(f"oeselect: could not load selection modules: {exc}") from exc
 
     from chimerax.oechimera.license import resolve_oe_license
 
@@ -75,7 +78,7 @@ def pyselect(session, selection: str) -> None:
         from openeye import oechem  # noqa: F401
     except ImportError as exc:
         raise UserError(
-            "pyselect requires the OpenEye toolkits and oeselect. Install them into "
+            "oeselect requires the OpenEye toolkits and oeselect. Install them into "
             "ChimeraX's Python (they are declared as bundle dependencies; run "
             "'openeye update' to install openeye-toolkits). Set the OpenEye license "
             "with 'openeye license <path>' or the OE_LICENSE environment variable."
@@ -86,17 +89,17 @@ def pyselect(session, selection: str) -> None:
         try:
             oemol, ordered_atoms = convert.structure_to_oemol(structure)
         except ValueError as exc:
-            session.logger.warning(f"pyselect: skipping {structure}: {exc}")
+            session.logger.warning(f"oeselect: skipping {structure}: {exc}")
             continue
         try:
             indices = engine.selected_indices(oemol, text)
         except ValueError as exc:
             # A parse error is the same for every structure; fail fast.
-            raise UserError(f"pyselect: {exc}") from exc
+            raise UserError(f"oeselect: {exc}") from exc
         matched_atoms.extend(convert.map_indices_to_atoms(indices, ordered_atoms))
 
     _set_selection(session, matched_atoms)
-    session.logger.info(f"pyselect: selected {len(matched_atoms)} atom(s) matching {text!r}.")
+    session.logger.info(f"oeselect: selected {len(matched_atoms)} atom(s) matching {text!r}.")
 
 
 def _set_selection(session, atoms: list[Any]) -> None:
@@ -125,7 +128,7 @@ def build_desc():
 
     ChimeraX forbids reusing a single ``CmdDesc`` instance across more than one
     ``register`` call, so a new instance is built for each command name
-    (``pyselect`` and its alias ``pysel``).
+    (``oeselect`` and its alias ``oesel``).
     """
     from chimerax.core.commands import CmdDesc, RestOfLine
 
@@ -133,5 +136,3 @@ def build_desc():
         required=[("selection", RestOfLine)],
         synopsis="Select atoms using a PyMOL-style oeselect selection string.",
     )
-
-

@@ -47,7 +47,7 @@ import sys  # noqa: E402
 
 _SRC = pathlib.Path(__file__).parent.parent / "src"
 
-if "chimerax_pysel_src" not in sys.modules:
-    pkg = type(sys)("chimerax_pysel_src")
+if "chimerax_oeselect_src" not in sys.modules:
+    pkg = type(sys)("chimerax_oeselect_src")
     pkg.__path__ = [str(_SRC)]
-    sys.modules["chimerax_pysel_src"] = pkg
+    sys.modules["chimerax_oeselect_src"] = pkg
