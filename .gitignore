@@ -68,9 +68,6 @@ Thumbs.db
 # OpenEye license
 oe_license.txt
 
-# Planning artifacts
+# Local tool state
 .claude
 .superpowers
-docs/plans
-docs/specs
-docs/superpowers
