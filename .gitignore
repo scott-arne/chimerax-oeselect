@@ -71,3 +71,4 @@ oe_license.txt
 # Local tool state
 .claude
 .superpowers
+.gitignore.tmp__
