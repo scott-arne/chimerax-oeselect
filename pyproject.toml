@@ -59,3 +59,23 @@ testpaths = ["tests"]
 markers = [
     "openeye: tests that require openeye-toolkits and a valid license",
 ]
+
+# ----------------------------------------------------------------------------------------
+# Pyright / Pylance configuration (type checking and editor analysis)
+# https://microsoft.github.io/pyright/#/configuration
+# ----------------------------------------------------------------------------------------
+# Restrict analysis to this project's own source so Pylance does not crawl build
+# artifacts, scratch data, vendored trees, or the interpreter's site-packages.
+# Combined with the editor's workspace diagnostic mode this checks every project
+# file (open or not) while keeping memory bounded.
+[tool.pyright]
+include = ["src", "tests"]
+exclude = [
+    "**/__pycache__",
+    "**/.*",
+    "build",
+    "build-*",
+    "cmake-build-*",
+    "dist",
+    "**/*.egg-info",
+]
