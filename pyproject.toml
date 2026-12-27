@@ -26,7 +26,7 @@ custom-init = false
 
 [tool.chimerax.command.oeselect]
 category = "Structure Analysis"
-description = "Select atoms using a PyMOL-style oeselect selection string."
+description = "Select atoms using a PyMOL-style selection string."
 
 [tool.chimerax.command.oesel]
 category = "Structure Analysis"

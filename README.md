@@ -47,6 +47,10 @@ That single command builds the bundle, installs it into ChimeraX, and pulls in
 its dependencies (vallis-chem, the OpenEye Toolkits, and the OEChimera helper
 bundle) from the correct package sources.
 
+If ChimeraX already has this version of the bundle, run
+`toolshed uninstall ChimeraX-OESelect` in ChimeraX first: reinstalling the same
+version skips the dependencies.
+
 Once it finishes, start ChimeraX. The `oeselect` and `oesel` commands are now
 available in the ChimeraX command line at the bottom of the window.
 

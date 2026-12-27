@@ -131,5 +131,5 @@ def build_desc():
 
     return CmdDesc(
         required=[("selection", RestOfLine)],
-        synopsis="Select atoms using a PyMOL-style oeselect selection string.",
+        synopsis="Select atoms using a PyMOL-style selection string.",
     )
