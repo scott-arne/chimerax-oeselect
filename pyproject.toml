@@ -9,8 +9,8 @@ name = "ChimeraX-OESelect"
 version = "0.1.0"
 license = "MIT"
 authors = [{ name = "Scott Arne Johnson", email = "scott.johnson@bms.com" }]
-description = "PyMOL-style atom selections for ChimeraX using oeselect."
-dependencies = ["oeselect", "ChimeraX-OEChimera"]
+description = "PyMOL-style atom selections for ChimeraX using vallis-chem."
+dependencies = ["vallis-chem>=0.7.0", "ChimeraX-OEChimera"]
 dynamic = ["classifiers", "requires-python"]
 
 [project.readme]

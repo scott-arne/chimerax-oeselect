@@ -1,7 +1,7 @@
 # ChimeraX-OESelect
 
 PyMOL-style atom selections for [UCSF ChimeraX](https://www.rbvi.ucsf.edu/chimerax/)
-using [`oeselect`](https://pypi.org/project/oeselect/) and the OpenEye Toolkits.
+using [`vallis-chem`](https://pypi.org/project/vallis-chem/) and the OpenEye Toolkits.
 
 ChimeraX-OESelect adds the `oeselect` command (and the short alias `oesel`) to
 ChimeraX. You type a selection in the familiar PyMOL style, and the matching
@@ -44,8 +44,8 @@ invoke install
 ```
 
 That single command builds the bundle, installs it into ChimeraX, and pulls in
-its dependencies (the OpenEye Toolkits and the OEChimera helper bundle) from the
-correct package sources.
+its dependencies (vallis-chem, the OpenEye Toolkits, and the OEChimera helper
+bundle) from the correct package sources.
 
 Once it finishes, start ChimeraX. The `oeselect` and `oesel` commands are now
 available in the ChimeraX command line at the bottom of the window.
@@ -87,7 +87,7 @@ color sel orange
 
 ## Writing selections
 
-Selections use the PyMOL-style syntax provided by the `oeselect` engine. A few
+Selections use the PyMOL-style syntax provided by `vallis.chem.select`. A few
 building blocks cover most needs:
 
 | Selection | Meaning |
@@ -193,10 +193,12 @@ automatically alongside ChimeraX-OESelect.
 
 ## Troubleshooting
 
-**"oeselect requires the OpenEye toolkits and oeselect."**
-The OpenEye Toolkits are not installed or cannot be imported. Run `openeye
-update` in the ChimeraX command line to install them, then try the selection
-again.
+**"oeselect requires the OpenEye toolkits and vallis-chem."**
+The OpenEye Toolkits or vallis-chem are not installed or cannot be imported. Run
+`openeye update` in the ChimeraX command line to install the toolkits; if
+vallis-chem is missing, run `toolshed uninstall ChimeraX-OESelect` in ChimeraX
+and then [install](#installation) the bundle again (reinstalling over the same
+bundle version does not install dependencies). Then try the selection again.
 
 **Selections run but nothing appears licensed, or the toolkits report no
 license.**

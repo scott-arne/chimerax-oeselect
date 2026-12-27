@@ -1,6 +1,6 @@
-"""Thin wrapper around the oeselect selection engine.
+"""Thin wrapper around the vallis-chem selection engine.
 
-Isolating oeselect here keeps the dependency in one place and makes the
+Isolating ``vallis.chem.select`` here keeps the dependency in one place and makes the
 selection step easy to test and to mock.
 """
 
@@ -23,7 +23,7 @@ def selected_indices(oemol: "oechem.OEMolBase", selection: str) -> list[int]:  #
     if not selection or not selection.strip():
         raise ValueError("Empty selection string.")
 
-    import oeselect
+    from vallis.chem import select
 
-    # oeselect.select raises ValueError("Failed to parse selection: ...") on bad input.
-    return list(oeselect.select(oemol, selection))
+    # select.select raises ValueError("Failed to parse selection: ...") on bad input.
+    return list(select.select(oemol, selection))

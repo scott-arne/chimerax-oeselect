@@ -1,6 +1,6 @@
 """The `oeselect` / `oesel` ChimeraX command.
 
-Evaluates a PyMOL-style selection string with oeselect and replaces the current
+Evaluates a PyMOL-style selection string with vallis-chem and replaces the current
 selection with the matching atoms.
 """
 
@@ -45,9 +45,6 @@ def oeselect_cmd(session, selection: str) -> None:
     are searched. Everything after an optional leading model spec is treated as
     the PyMOL-style selection text.
 
-    Named ``oeselect_cmd`` rather than ``oeselect`` so it does not shadow the
-    top-level ``oeselect`` engine package this module imports.
-
     :param session: The ChimeraX session.
     :param selection: Optional leading model spec followed by a PyMOL-style
         selection string (the rest of the command line).
@@ -74,11 +71,11 @@ def oeselect_cmd(session, selection: str) -> None:
     resolve_oe_license(session)
 
     try:
-        import oeselect  # noqa: F401
         from openeye import oechem  # noqa: F401
+        from vallis.chem import select  # noqa: F401
     except ImportError as exc:
         raise UserError(
-            "oeselect requires the OpenEye toolkits and oeselect. Install them into "
+            "oeselect requires the OpenEye toolkits and vallis-chem. Install them into "
             "ChimeraX's Python (they are declared as bundle dependencies; run "
             "'openeye update' to install openeye-toolkits). Set the OpenEye license "
             "with 'openeye license <path>' or the OE_LICENSE environment variable."

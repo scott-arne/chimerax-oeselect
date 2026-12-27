@@ -31,7 +31,7 @@ def test_invalid_selection_raises_valueerror(aspirin):
 
 
 def test_empty_selection_raises_valueerror(aspirin):
-    """Whitespace-only selection text raises ValueError before calling oeselect."""
+    """Whitespace-only selection text raises ValueError before calling vallis.chem.select."""
     from chimerax_oeselect_src import engine
 
     with pytest.raises(ValueError):

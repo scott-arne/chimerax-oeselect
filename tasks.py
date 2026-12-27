@@ -10,7 +10,7 @@ ROOT = Path(__file__).parent.absolute()
 
 # openeye-toolkits is not on public PyPI; it is served from OpenEye's index.
 # Exposing it via PIP_EXTRA_INDEX_URL lets `devel install` resolve the bundle's
-# dependencies (oeselect from PyPI, openeye-toolkits from here) automatically.
+# dependencies (vallis-chem from PyPI, openeye-toolkits from here) automatically.
 OPENEYE_INDEX = "https://pypi.anaconda.org/OpenEye/simple"
 
 # Glob patterns for the ChimeraX executable on each supported platform. These
@@ -92,7 +92,7 @@ def install(c, chimerax=None):
     """Build and install the bundle into ChimeraX (also installs dependencies).
 
     Exposes the OpenEye package index so pip can resolve ``openeye-toolkits``
-    (and ``oeselect``) during the install.
+    (and ``vallis-chem``) during the install.
     """
     cx = _find_chimerax(chimerax)
     # ChimeraX's bundle builder builds from the current working directory, not

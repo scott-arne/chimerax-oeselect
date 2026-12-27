@@ -1,7 +1,7 @@
 import pytest
 
 oechem = pytest.importorskip("openeye.oechem", reason="openeye-toolkits not available")
-pytest.importorskip("oeselect", reason="oeselect not available")
+pytest.importorskip("vallis.chem.select", reason="vallis-chem not available")
 
 
 @pytest.fixture
